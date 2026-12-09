@@ -1,0 +1,83 @@
+body{
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: whitesmoke;
+}
+
+.container{
+    height: 70vh;
+    width: 36vw;
+    border-radius: 10px;
+    border: 2px solid black ;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background-color: white;
+}
+input{
+    height: 6vh;
+    width: 60vh;
+}
+.text{
+    font-family: "Copperplate Gothic Bold";
+    font-size: 46px;
+    margin-top: 5vh;
+    font-weight: 700;
+}
+#signUp{
+    background-color: dodgerblue;
+    color: white;
+    height: 6vh;
+    width: 60vh;
+    font-size: 20px;
+}
+#signIn{
+    border: none;
+    color: dodgerblue;
+
+}
+#signIn1{
+    background-color: dodgerblue;
+    color: white;
+    height: 6vh;
+    width: 60vh;
+    font-size: 20px;
+
+}
+.container2{
+    height: 60vh;
+    width: 36vw;
+    border-radius: 10px;
+    border: 2px solid black ;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    background-color: white;
+
+}
+.account{
+    font-size: 20px;
+}
+.role{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: blue;
+    cursor: pointer;
+}
+label{
+    font-size: 20px;
+}
+

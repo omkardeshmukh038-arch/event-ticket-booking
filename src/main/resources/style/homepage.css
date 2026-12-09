@@ -1,0 +1,65 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.nav-bar{
+    margin: 0;
+    width: 100%;
+    height: 15vh;
+    background-color: black;
+    color: white;
+}
+.logo{
+    margin-left: 40px;
+    padding-top: 10px;
+    font-size: 40px;
+}
+.filter{
+    width: 100%;
+    height: 10vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30vh;
+}
+button {
+
+    color: black;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #6366F1;
+}
+
+#dashboard{
+    background-color: black;
+    color: white;
+}
+.section{
+
+    margin-top: 15px;
+    margin-left: 10vh;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+#mybooking{
+    background-color: black;
+    color: white;
+}
+#dashboard:hover {
+    background-color: #6366F1;
+}
+#mybooking:hover {
+    background-color: #6366F1;
+}
+
