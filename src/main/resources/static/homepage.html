@@ -6,19 +6,94 @@
     <link rel="stylesheet" href="../style/homepage.css">
 </head>
 <body>
-    <div class="nav-bar">
+    <nav class="nav-bar">
         <h1 class="logo">Event Hub</h1>
         <div class="section">
             <button id="dashboard">Dashboard</button>
             <button id="mybooking">My Booking</button>
+            <button id="create-event">Create Event<a href="create-event"></a></button>
         </div>
-    </div>
-    <div class="filter">
+    </nav>
+    <div class="filter" class="page">
         <button >All</button>
         <button >Musics</button>
         <button >Sports</button>
         <button>Tech</button>
     </div>
+    <div class="Events-cards">
+        <div></div>
+    </div>
+
+    <form>
+        <p class="heading">Create Event</p>
+        <div class="event-name">
+            <p>Event Name :</p><br>
+            <input type="text" placeholder="e.g. Pune Music Festival">
+        </div>
+
+        <div class="event-name">
+            <p>Event Category :</p><br>
+            <select>
+                <option>Select category</option>
+                <option>Music</option>
+                <option>Sports</option>
+                <option>Tech</option>
+
+            </select>
+        </div>
+        <div class="date-time">
+            <div class="date">
+                <p>Event Date : </p>
+                <input  type="date">
+            </div>
+
+            <div class="time">
+                <p>Event Time :</p>
+                <input type="time">
+            </div>
+
+        </div>
+        <div class="Event-location">
+            <p>Event Location :</p>
+            <input type="text">
+        </div>
+
+        <div class="ticket-configuration">
+            <h2>Ticket configuration</h2>
+            <p>General Ticket</p>
+            <div class="general">
+                <div class="price1">
+                    <p>Price :</p><br>
+                    <input type="tex">
+                </div>
+
+                <div class="seats1">
+                    <p>Avalilable seats :</p><br>
+                    <input type="tex">
+                </div>
+            </div>
+            <p>VIP Ticket</p>
+            <div class="vip">
+
+                <div class="price2">
+                    <p>Price :</p><br>
+                    <input type="tex">
+
+                </div>
+                <div class="seats2">
+                    <p>Avalilable seats :</p><br>
+                    <input type="text">
+                </div>
+
+            </div>
+
+            <div class="create-event-button">
+                <button class="event-button">Create Event</button>
+            </div>
+        </div>
+
+
+    </form>
 
 </body>
 </html>
