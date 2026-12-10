@@ -7,7 +7,9 @@ let events = [
         date : "10-jan-2026",
         location : "pune",
         general_price : 100,
-        vip_price : 200
+        general_ticket_seats : 100,
+        vip_price : 200,
+        vip_ticket_seats : 200
     },
     {
         id : 2,
@@ -17,7 +19,9 @@ let events = [
         category: "Sports",
         location : "pune",
         general_price : 1200,
-        vip_price : 2000
+        general_ticket_seats : 100,
+        vip_price : 2000,
+        vip_ticket_seats : 200
     },
     {
         id : 3,
@@ -27,7 +31,9 @@ let events = [
         category: "Musics",
         location : "pune",
         general_price : 100,
-        vip_price : 200
+        general_ticket_seats : 100,
+        vip_price : 200,
+        vip_ticket_seats : 200
     },
     {
         id : 1,
@@ -37,7 +43,9 @@ let events = [
         category: "Musics",
         location : "pune",
         general_price : 100,
-        vip_price : 200
+        general_ticket_seats : 100,
+        vip_price : 200,
+        vip_ticket_seats : 200
     },
     {
         id : 1,
@@ -47,7 +55,9 @@ let events = [
         category: "Tech",
         location : "pune",
         general_price : 10000,
-        vip_price : 20000
+        general_ticket_seats : 100,
+        vip_price : 20000,
+        vip_ticket_seats : 200
     },
     {
         id : 1,
@@ -57,7 +67,9 @@ let events = [
         category: "Tech",
         location : "pune",
         general_price : 1000,
-        vip_price : 2000
+        general_ticket_seats : 100,
+        vip_price : 2000,
+        vip_ticket_seats : 200
     }
 ]
 
@@ -78,9 +90,23 @@ function showEvents(category) {
             <p>${event.category}</p>
             <p>${event.date}</p>
             <p>📌${event.location}</p>
-            <p>General: ₹${event.general_price}</p>
-            <p>VIP: ₹${event.vip_price}</p>
-            <button>Book Ticket</button>
+            <div class="general-vip-tickets">
+                <div class="general-tickets">
+                    <p>General: ₹${event.general_price}
+                        <input type="radio" name="ticket" value="GENERAL">
+                    </p>
+                
+                    <p>Available seats: ${event.general_ticket_seats}</p>
+                </div>
+                <div class="vip-tickets">
+                    <p>VIP: ₹${event.vip_price}
+                        <input type="radio" name="ticket" value="VIP">
+                    </p>
+                
+                    <p>Available seats: ${event.vip_ticket_seats}</p>
+                </div>
+            </div>
+            <button class="book-ticket">Book Ticket</button>
         </div>
     `).join("");
 }
@@ -92,3 +118,44 @@ let sports = document.querySelector(".Sports")
 let tech = document.querySelector(".Tech")
 
 
+
+let form = document.querySelector('form')
+
+let dashboardbtn = document.querySelector("#dashboard")
+let mybooking = document.querySelector('#mybooking')
+let createform = document.querySelector('#create-event')
+let page = document.querySelector(".filter")
+function hide(element) {
+    element.style.display = "none";
+}
+
+function display(element, type="block") {
+    element.style.display = type;
+}
+dashboardbtn.addEventListener('click',()=>{
+    // hide();
+    hide(form);
+    display(cards,'grid');
+    display(page,'flex')
+
+})
+
+// myboooking.addEventListener('click',(element)=>{
+//     hide(cards);
+//     hide(form);
+//     display();
+//
+// })
+
+createform.addEventListener('click',()=>{
+    // hide();
+    hide(cards);
+    hide(page)
+    display(form,'flex');
+
+})
+
+hide(form);
+hide();
+display(page)
+display(dashboard);
