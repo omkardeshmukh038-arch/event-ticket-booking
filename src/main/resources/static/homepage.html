@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="../style/homepage.css">
 </head>
 <body>
+<div class="big-container">
     <nav class="nav-bar">
         <h1 class="logo">Event Hub</h1>
         <div class="section">
@@ -15,16 +16,17 @@
         </div>
     </nav>
     <div class="filter" class="page">
-        <button >All</button>
-        <button >Musics</button>
-        <button >Sports</button>
-        <button>Tech</button>
+        <button class="All" onclick="showEvents('All')">All</button>
+        <button class="Musics" onclick="showEvents('Musics')">Musics</button>
+        <button class="Sports" onclick="showEvents('Sports')">Sports</button>
+        <button class="Tech" onclick="showEvents('Tech')">Tech</button>
     </div>
-    <div class="Events-cards">
-        <div></div>
-    </div>
+    <div class="Events-cards" >
 
-    <form>
+    </div>
+</div>
+
+    <form >
         <p class="heading">Create Event</p>
         <div class="event-name">
             <p>Event Name :</p><br>
@@ -94,6 +96,6 @@
 
 
     </form>
-
+<script src="../javascript/event-cards.js"></script>
 </body>
 </html>
