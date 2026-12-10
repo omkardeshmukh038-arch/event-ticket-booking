@@ -93,24 +93,49 @@ function showEvents(category) {
             <div class="general-vip-tickets">
                 <div class="general-tickets">
                     <p>General: ₹${event.general_price}
-                        <input type="radio" name="ticket" value="GENERAL">
+                        <input type="radio" name="${event.name}" value="GENERAL">
                     </p>
                 
                     <p>Available seats: ${event.general_ticket_seats}</p>
+                    <input type="number" class="quantity" min="0" max="${event.vip_ticket_seats}" value="0" data-price="${event.general_price}">
                 </div>
                 <div class="vip-tickets">
                     <p>VIP: ₹${event.vip_price}
-                        <input type="radio" name="ticket" value="VIP">
+                        <input type="radio" name="${event.name}" value="VIP">
                     </p>
                 
                     <p>Available seats: ${event.vip_ticket_seats}</p>
+                    <input type="number" class="quantity" min="0" max="${event.vip_ticket_seats}" value="0" data-price="${event.vip_price}">
                 </div>
+                
+                <p id="total-amount">Total Amount: <span class="total">₹${event.general_price}</span></p>
+                
             </div>
             <button class="book-ticket">Book Ticket</button>
+            
         </div>
     `).join("");
+
 }
 showEvents('All')
+
+cards.addEventListener("input", (e) => {
+    if (e.target.classList.contains("quantity")) {
+
+        let card = e.target.closest(".events_cards");
+
+        let general = card.querySelector(".general-tickets .quantity");
+        let vip = card.querySelector(".vip-tickets .quantity");
+
+        let total = card.querySelector(".total");
+
+        total.innerText = "₹" + (
+            general.value * general.dataset.price +
+            vip.value * vip.dataset.price
+        );
+    }
+});
+
 
 let all = document.querySelector(".All")
 let musics = document.querySelector(".Musics")
@@ -159,3 +184,4 @@ hide(form);
 hide();
 display(page)
 display(dashboard);
+
