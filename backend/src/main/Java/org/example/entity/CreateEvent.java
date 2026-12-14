@@ -1,22 +1,28 @@
 package org.example.entity;
 
 import jakarta.persistence.*;
-import org.apache.catalina.User;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+@Getter
+@Setter
+@NoArgsConstructor
+
 @Entity
-@Table(name="events")
-public class events {
+public class CreateEvent {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long event_id;
+
     @Column(nullable = false)
     private String name;
 
-    private String description;
+    @Column(nullable = false,columnDefinition = "TEXT")
+    private String imageUrl;
 
     @Column(nullable = false)
     private String category;
@@ -31,7 +37,7 @@ public class events {
     private String location;
 
     @ManyToOne
-    @JoinColumn(name = "organizer_id", nullable = false)
-    private User organizer;
+    @JoinColumn(name="organizer_id",nullable = false)
+    private User organizer_id;
 
 }
