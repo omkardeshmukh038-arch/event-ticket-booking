@@ -36,8 +36,23 @@ public class CreateEvent {
     @Column(nullable = false)
     private String location;
 
+    @Column(nullable = false)
+    private Integer general_price;
+
+    @Column(nullable = false)
+    private Integer general_seats;
+
+    @Column(nullable = false)
+    private Integer vip_price;
+
+    @Column(nullable = false)
+    private Integer vip_seats;
+
     @ManyToOne
     @JoinColumn(name="organizer_id",nullable = false)
     private User organizer_id;
 
+    public LocalTime setTime() {
+        return this.time = time;
+    }
 }

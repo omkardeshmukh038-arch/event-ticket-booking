@@ -30,14 +30,18 @@
         <p class="heading" >Create Event</p>
         <div class="event-name">
             <p>Event Name :</p><br>
-            <input type="text" placeholder="e.g. Pune Music Festival">
+            <input type="text" id="name" placeholder="e.g. Pune Music Festival">
+        </div>
+        <div class="image-url">
+            <p>Image url :</p><br>
+            <input type="text" id="imageUrl" placeholder="image URL">
         </div>
 
         <div class="event-name">
             <p>Event Category :</p><br>
-            <select>
+            <select id="category">
                 <option>Select category</option>
-                <option>Music</option>
+                <option>Musics</option>
                 <option>Sports</option>
                 <option>Tech</option>
 
@@ -46,18 +50,18 @@
         <div class="date-time">
             <div class="date">
                 <p>Event Date : </p>
-                <input  type="date">
+                <input  type="date" id="date">
             </div>
 
             <div class="time">
                 <p>Event Time :</p>
-                <input type="time">
+                <input type="time" id="time">
             </div>
 
         </div>
         <div class="Event-location">
             <p>Event Location :</p>
-            <input type="text">
+            <input type="text" id="location">
         </div>
 
         <div class="ticket-configuration">
@@ -66,12 +70,12 @@
             <div class="general">
                 <div class="price1">
                     <p>Price :</p><br>
-                    <input type="tex">
+                    <input type="number" id="general_price">
                 </div>
 
                 <div class="seats1">
                     <p>Avalilable seats :</p><br>
-                    <input type="tex">
+                    <input type="number" id="general_seats">
                 </div>
             </div>
             <p>VIP Ticket</p>
@@ -79,12 +83,12 @@
 
                 <div class="price2">
                     <p>Price :</p><br>
-                    <input type="tex">
+                    <input type="number" id="vip_price">
 
                 </div>
                 <div class="seats2">
                     <p>Avalilable seats :</p><br>
-                    <input type="text">
+                    <input type="number" id="vip_seats">
                 </div>
 
             </div>
