@@ -1,3 +1,7 @@
+<h1 align="center">
+  🎟️ TICKET-BOOKING SYSTEM
+</h1>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-orange?style=for-the-badge&logo=openjdk"/>
@@ -7,31 +11,82 @@
 </p>
 
 
-````markdown
+
 ## Application Workflow
 
-```mermaid
-flowchart TD
-    A([Start]) --> B[Open React Application]
-    B --> C[Sign Up / Sign In]
-    C --> D[Spring Boot Backend]
-    D --> E{Validate Credentials}
-    E -->|Invalid| F[Show Error]
-    F --> C
-    E -->|Valid| G[Create HTTP Session]
-    G --> H[Store User ID and Role]
-    H --> I[Dashboard]
-    I --> J{Check User Role}
-
-    J -->|Organizer| K[Create Event]
-    K --> L[Save Event in Database]
-
-    J -->|Attendee| M[Browse Events]
-    M --> N[Book Tickets]
-    N --> O[Check Seat Availability]
-    O --> P[Calculate Amount]
-    P --> Q[Save Booking]
-    Q --> R[My Bookings]
-``` , i dont want mermaid
-````
+```text
+             ┌───────────────────┐
+             │        Start      │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ React Application │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │  Sign Up / Login  │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ Spring Boot API   │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ Validate Login    │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ Create HTTP       │
+             │ Session           │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ Store User ID     │
+             │ and Role          │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │    Dashboard      │
+             └─────────┬─────────┘
+                       │
+                ┌──────┴──────┐
+                ▼             ▼
+          ┌───────────┐  ┌───────────┐
+          │ ORGANIZER │  │ ATTENDEE  │
+          └─────┬─────┘  └─────┬─────┘
+                │              │
+                ▼              ▼
+          ┌───────────┐  ┌───────────┐
+          │Create Event│ │Browse     │
+          └─────┬─────┘  │Events     │
+                │        └─────┬─────┘
+                ▼              │
+          ┌───────────┐        ▼
+          │ Save Event│  ┌───────────┐
+          │ in DB     │  │Book Tickets│
+          └───────────┘  └─────┬─────┘
+                               │
+                               ▼
+                         ┌───────────┐
+                         │Check Seats│
+                         └─────┬─────┘
+                               │
+                               ▼
+                         ┌───────────┐
+                         │Save Booking│
+                         │ in DB     │
+                         └─────┬─────┘
+                               │
+                               ▼
+                         ┌───────────┐
+                         │My Bookings│
+                         └───────────┘
+```
 
