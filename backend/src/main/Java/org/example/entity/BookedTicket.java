@@ -57,6 +57,9 @@ public class BookedTicket {
     private Integer vip_price;
 
     @Column(nullable = false)
+    private Integer total_amount;
+
+    @Column(nullable = false)
     private Integer vip_seats;
     @Column(nullable = false)
     private Integer vip_quantity;

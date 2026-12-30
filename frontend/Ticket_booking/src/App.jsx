@@ -2,13 +2,12 @@ import EventCards from './EventCards.jsx'
 import './homepage.css'
 import {useState} from "react";
 import Filter from './Filter.jsx'
-import Header from './Header/Header.jsx'
-import './homepage.css'
 import { Routes, Route } from 'react-router-dom'
 import Form from './Form.jsx'
 import SignUp from './SignUp.jsx'
 import Layout from './Layout.jsx'
 import SignIn from './SignIn.jsx'
+import MyBooking from "./My-Booking.jsx";
 
 function App() {
   const [category , setCategory] = useState('All')
@@ -25,7 +24,7 @@ function App() {
                       element={
                           <>
                               <div className="filter">
-                                  <Filter category={category} setCategory={setCategory} />
+                                  <Filter setCategory={setCategory} />
                               </div>
 
                               <div id="Events-cards">
@@ -37,14 +36,14 @@ function App() {
                   />
 
                   <Route
-                      path="/my-booking"
+                      path="/My-Booking"
                       element={
                           <>
                               <div className="filter">
                                   <Filter category={category} setCategory={setCategory} />
                               </div>
-                              <div>
-                                  <My-Booking/>
+                              <div id="Events-cards">
+                                  <MyBooking category={category}/>
                               </div>
                           </>
 

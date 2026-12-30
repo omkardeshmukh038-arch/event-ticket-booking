@@ -43,7 +43,6 @@ public class CreateEventController {
             return ResponseEntity.status(403).build();
         }
 
-
         createEventService.createEvent(createEvent,organizerId);
 
         return ResponseEntity.ok(createEvent);

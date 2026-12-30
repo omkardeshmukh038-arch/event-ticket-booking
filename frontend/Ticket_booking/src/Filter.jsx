@@ -1,4 +1,4 @@
-function Filter({category,setCategory}){
+function Filter({setCategory}){
     return (
         <>
             <button className={"All"} onClick={()=> setCategory('All')}>All</button>

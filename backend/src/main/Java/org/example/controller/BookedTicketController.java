@@ -49,7 +49,28 @@ public class BookedTicketController {
     }
 
     @PostMapping("/getAllEvents")
-    public ResponseEntity<List<BookedTicket>> getAllEvents(){
-        return ResponseEntity.ok(bookedEventService.getAllEvents());
+    public ResponseEntity<List<BookedTicket>> getAllEvents(HttpServletRequest request){
+
+        HttpSession session = request.getSession(false);
+
+        System.out.println("SESSION: " + session);
+
+        if (session == null) {
+            return ResponseEntity.status(401).build();
+        }
+
+        Long id = (Long) session.getAttribute("userId");
+
+        System.out.println("USER ID: " + id);
+
+        if (id == null) {
+            return ResponseEntity.status(401).build();
+        }
+
+        List<BookedTicket> events = bookedEventService.findBookedEventsByUserId(id);
+
+        System.out.println("EVENTS FOUND: " + events.size());
+
+        return ResponseEntity.ok(events);
     }
 }

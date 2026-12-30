@@ -11,7 +11,7 @@ function Header() {
                 <div className="section" style={{ display: "flex", alignItems: "center", gap: "50px" }}>
 
                     <NavLink
-                        to="/"
+                        to="/dashboard"
                         style={({ isActive }) => ({
                             color: isActive ? "orangered" : "white"
                         })}
@@ -20,7 +20,7 @@ function Header() {
                     </NavLink>
 
                     <NavLink
-                        to="/my-booking"
+                        to="/My-Booking"
                         style={({isActive})   => ({
                             color: isActive ? "orangered" : "white"
                         })}

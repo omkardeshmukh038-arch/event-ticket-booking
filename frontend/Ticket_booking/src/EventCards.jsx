@@ -31,6 +31,49 @@ function EventCards({category}) {
         getEvents()
     }, [])
 
+
+
+        async function bookevent(id){
+
+            const event = events.find((e) => e.event_id === id);
+
+            const general = general_quantity[id] || 0;
+            const vip = vip_quantity[id] || 0;
+
+            const total = (general * event.general_price) +
+                (vip * event.vip_price);
+
+            try{
+                const response = await fetch("http://localhost:8080/api/events/booked-ticket",{
+                    method:"POST",
+                    credentials:"include",
+                    headers : {
+                        "Content-type" : "application/json"
+                    },
+                    body:JSON.stringify({
+                        eventId : id,
+                        general_quantity: general_quantity[id] || 0,
+                        vip_quantity: vip_quantity[id] || 0,
+                        total_amount : total
+
+                    })
+                })
+
+                if(response.ok){
+                    console.log("Booking Successfully")
+                }else{
+                    console.log("Backend issue")
+                }
+
+            }catch (e){
+                console.log(e);
+            }
+
+
+        }
+
+
+
     return (
         <>
 
@@ -73,7 +116,7 @@ function EventCards({category}) {
 
                         <p id="total-amount">Total Amount: <span className="total">₹{total}</span></p>
                     </div>
-                    <button type="button" className="book-ticket" value={event.event_id}>Book Ticket</button>
+                    <button type="button" className="book-ticket" value={event.event_id} onClick={() => bookevent(event.event_id)}>Book Ticket</button>
                 </div>
 
         );

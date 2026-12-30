@@ -48,11 +48,12 @@ public class CreateEvent {
     @Column(nullable = false)
     private Integer vip_seats;
 
+    @Column(nullable = false)
+    private Integer total_amount = 0;
+
     @ManyToOne
     @JoinColumn(name="organizer_id",nullable = false)
-    private User organizer_id;
+    private User organizer;
 
-    public LocalTime setTime() {
-        return this.time = time;
-    }
+
 }

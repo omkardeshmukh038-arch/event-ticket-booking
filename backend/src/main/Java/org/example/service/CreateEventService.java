@@ -22,10 +22,14 @@ public class CreateEventService {
 
     public void createEvent(CreateEvent createEvent, Long organizerId){
         User user = userRepository.findById(organizerId).orElse(null);
-        createEvent.setOrganizer_id(user);
+        createEvent.setOrganizer(user);
+        createEvent.setTotal_amount(0);
+
+        System.out.println(createEvent.getTotal_amount());
 
         createEventRepository.save(createEvent);
     }
+
 
     public List<CreateEvent> getAllEvents(){
         return createEventRepository.findAll();

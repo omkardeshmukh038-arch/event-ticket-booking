@@ -14,4 +14,5 @@ public class BookingRequest {
     private Long eventId;
     private Integer general_quantity;
     private Integer vip_quantity;
+    private Integer total_amount;
 }

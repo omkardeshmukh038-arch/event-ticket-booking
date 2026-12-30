@@ -1,9 +1,49 @@
 import "./style.css"
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-function SignUp(){
+function SignUp() {
+
+    const navigate = useNavigate();
+
+    async function handledata(e) {
+
+        e.preventDefault();
+
+        const signupdatadata = new FormData(e.target)
+
+        const data = {
+            name: signupdatadata.get("name"),
+            email: signupdatadata.get("email"),
+            password: signupdatadata.get("password"),
+            role: signupdatadata.get("role")
+        }
+
+        try {
+            const response = await fetch("http://localhost:8080/api/user/signup", {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+
+            if (response.ok) {
+                navigate("/dashboard");
+            } else {
+                alert("Try again")
+            }
+        } catch (e) {
+            console.log(e);
+        }
+
+    }
+
+
+
     return (
-        <form id="sign-up">
+        <form id="sign-up" onSubmit={handledata}>
             <div className='container'>
                 <div className="text">
                     Sign Up
