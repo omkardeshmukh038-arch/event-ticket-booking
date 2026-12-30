@@ -1,4 +1,3 @@
-<img width="2560" height="2352" alt="image" src="https://github.com/user-attachments/assets/76ce2116-b7d3-4612-b3b5-14e86d8b76d7" /><h1 align="center">EVENT TICKET BOOKING SYSTEM</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-orange?style=for-the-badge&logo=openjdk"/>
@@ -8,6 +7,7 @@
 </p>
 
 
+````markdown
 ## Application Workflow
 
 ```mermaid
@@ -32,5 +32,6 @@ flowchart TD
     O --> P[Calculate Amount]
     P --> Q[Save Booking]
     Q --> R[My Bookings]
-```
+``` , i dont want mermaid
+````
 
